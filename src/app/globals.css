@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-cream: #fbfaf4;
+  --color-cream-deep: #f2efe2;
+  --color-forest-950: #04231a;
+  --color-forest-900: #062e22;
+  --color-forest-800: #0a3d2d;
+  --color-forest-700: #0f5138;
+  --color-forest-600: #147a4f;
+  --color-forest-500: #1a9a63;
+  --color-leaf: #34c77b;
+  --color-lime: #b7e46a;
+  --color-mint: #dff7e8;
+  --color-sun: #f6c453;
+  --color-sun-deep: #e8a72e;
+  --color-bark: #4a3423;
+  --color-clay: #d9c7a8;
+
+  --shadow-soft: 0 24px 60px -28px rgb(4 35 26 / 0.35);
+  --shadow-card: 0 12px 40px -22px rgb(4 35 26 / 0.24);
+  --shadow-coin: 0 10px 24px -10px rgb(232 167 46 / 0.65);
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-sway-slow: sway 9s ease-in-out infinite;
+  --animate-pulse-soft: pulseSoft 4.5s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream font-sans text-forest-950 antialiased;
+    background-image:
+      radial-gradient(
+        60rem 40rem at 110% -10%,
+        rgb(183 228 106 / 0.18),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 35rem at -10% 20%,
+        rgb(52 199 123 / 0.1),
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-lime text-forest-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-500;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .card {
+    @apply rounded-3xl border border-forest-900/10 bg-white shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-300 select-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-forest-800 text-white shadow-[0_12px_30px_-14px_rgb(10_61_45/0.9)] hover:-translate-y-0.5 hover:bg-forest-700 hover:shadow-[0_18px_36px_-14px_rgb(10_61_45/0.75)] active:translate-y-0;
+  }
+
+  .btn-lime {
+    @apply bg-lime text-forest-950 shadow-[0_12px_30px_-16px_rgb(183_228_106/0.9)] hover:-translate-y-0.5 hover:bg-[#c6ee83] active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply border border-forest-900/15 bg-white/70 text-forest-900 backdrop-blur hover:-translate-y-0.5 hover:border-forest-900/25 hover:bg-white active:translate-y-0;
+  }
+
+  .btn-soft {
+    @apply bg-mint text-forest-800 hover:bg-[#cdf2db];
+  }
+
+  .btn-danger {
+    @apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-forest-900/15 bg-white px-4 py-3 text-sm text-forest-950 transition placeholder:text-forest-900/35 focus:border-forest-500 focus:ring-4 focus:ring-forest-500/10 focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-forest-900;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-forest-900/10 bg-white/80 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.2em] text-forest-600 uppercase backdrop-blur;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold;
+  }
+
+  .section-title {
+    @apply text-3xl leading-[1.1] font-extrabold text-forest-950 sm:text-4xl md:text-5xl;
+  }
+
+  .muted {
+    @apply text-forest-900/60;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #0a3d2d 10%, #1a9a63 45%, #6fbf3f 70%, #0a3d2d 95%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .delay-1 {
+    transition-delay: 80ms;
+  }
+  .delay-2 {
+    transition-delay: 160ms;
+  }
+  .delay-3 {
+    transition-delay: 240ms;
+  }
+  .delay-4 {
+    transition-delay: 320ms;
+  }
+  .delay-5 {
+    transition-delay: 400ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
